@@ -1,5 +1,7 @@
 # TP2 - Computação Natural: Ajuste de k-NN com Pesos via PSO
 
+[🇺🇸 English Version](#english-version)
+
 Implementação completa do trabalho prático de **Otimização por Enxame de Partículas (PSO)** aplicada ao ajuste de pesos de atributos e do número de vizinhos $k$ de um classificador **k-NN ponderado**, conforme o roteiro em [`guia.md`](guia.md).
 
 ## Estrutura do Projeto
@@ -26,3 +28,36 @@ jupyter notebook tp2_pso_knn.ipynb
 ```
 
 > **Dica:** Os experimentos utilizam paralelismo (`N_JOBS = -1` via `joblib`) e cache automático por chave em `resultados/cache/`. Caso queira forçar a reexecução de tudo do zero, ajuste `FORCE_RECOMPUTE = True` na célula de configuração.
+
+---
+
+<a id="english-version"></a>
+
+# TP2 - Natural Computing: Feature-Weighted k-NN Tuning via PSO
+
+Complete implementation of the **Particle Swarm Optimization (PSO)** assignment applied to feature weighting and tuning the number of neighbors ($k$) of a **weighted k-NN** classifier, following the guidelines in [`guia.md`](guia.md).
+
+## Project Structure
+
+- [`tp2_pso_knn.ipynb`](tp2_pso_knn.ipynb): Main notebook containing all definitions (single cell for imports and functions/classes), verification against `scikit-learn`, mandatory comparisons, parameter sensitivity study (including global vs. ring topology), iterative selection via LOO fitness, sample size analysis, weight/noise analysis, and results export.
+- [`dados/`](dados): `aurora`, `boreal`, and `caatinga` datasets (`*-train.csv` and `*-test.csv`).
+- [`requirements.txt`](requirements.txt): Required Python dependencies.
+- `resultados/` *(created on execution)*: `.pkl` cache of runs (allows resuming interrupted executions without recomputing) and consolidated tables (`.csv` and `.md`) for the report.
+- `figuras/` *(created on execution)*: PNG plots (300 DPI) generated during the experiments.
+
+## Setup and Execution
+
+1. Activate the virtual environment and install dependencies:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+2. Run the notebook [`tp2_pso_knn.ipynb`](tp2_pso_knn.ipynb) using VS Code, JupyterLab, or `nbconvert`:
+
+```powershell
+jupyter notebook tp2_pso_knn.ipynb
+```
+
+> **Tip:** The experiments use parallelism (`N_JOBS = -1` via `joblib`) and automatic key-based caching in `resultados/cache/`. To force a full recomputation from scratch, set `FORCE_RECOMPUTE = True` in the configuration cell.
